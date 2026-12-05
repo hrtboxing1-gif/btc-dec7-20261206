@@ -29,6 +29,8 @@ def abort(problem):
 def within_gate(text):
     if text.strip() == "":
         abort("the call is empty")
+    if text != text.strip():
+        abort("the call must not begin or end with blank space")
     if "\n" in text or "\r" in text:
         abort("the call must be one line")
     if len(text) > LIMIT:
